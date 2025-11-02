@@ -1,0 +1,13 @@
+{
+  "name": "nodejs-file-manager",
+  "version": "1.0.0",
+  "description": "File Manager",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "license": "ISC"
+}
