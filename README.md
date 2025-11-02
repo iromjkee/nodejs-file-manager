@@ -16,6 +16,7 @@ Commands:
 - Exit: `.exit or CTRL + C`
 
 Prints `You are currently in <cwd>` after start and after each command.  
+
 Errors:
 - `Invalid input` (bad syntax)
 - `Operation failed` (runtime error)

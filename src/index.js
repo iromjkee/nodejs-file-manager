@@ -5,7 +5,6 @@ import { route } from './core/router.js';
 welcome();
 
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-
 rl.prompt();
 
 rl.on('line', async (line) => {

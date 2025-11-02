@@ -3,7 +3,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { invalidInput } from '../core/errors.js';
-import { resolveP, assertExists } from '../utils/path.js';
+import { resolvePath, assertExists } from '../utils/path.js';
 import { pipe } from '../utils/streams.js';
 
 async function resolveDestPath(srcAbs, destArgAbs, isCompress) {
@@ -37,8 +37,8 @@ async function resolveDestPath(srcAbs, destArgAbs, isCompress) {
 export const compress = async (args) => {
   if (args.length !== 2) return invalidInput();
 
-  const src = resolveP(args[0]);
-  const destArg = resolveP(args[1]);
+  const src = resolvePath(args[0]);
+  const destArg = resolvePath(args[1]);
 
   await assertExists(src);
   const outPath = await resolveDestPath(src, destArg, true);
@@ -54,8 +54,8 @@ export const compress = async (args) => {
 export const decompress = async (args) => {
   if (args.length !== 2) return invalidInput();
 
-  const src = resolveP(args[0]);
-  const destArg = resolveP(args[1]);
+  const src = resolvePath(args[0]);
+  const destArg = resolvePath(args[1]);
 
   await assertExists(src);
   const outPath = await resolveDestPath(src, destArg, false);
